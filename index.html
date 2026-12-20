@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Manish Timsina · Digital Marketer & Graphic Designer</title>
+<meta name="description" content="Manish Timsina: digital marketer, graphic designer and social media manager in Nepal. Tech minded, creative driven, digitally focused.">
+<meta name="theme-color" content="#0b0b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manish Timsina · Digital Marketer & Graphic Designer">
+<meta property="og:description" content="Manish Timsina: digital marketer, graphic designer and social media manager in Nepal. Tech minded, creative driven, digitally focused.">
+<meta property="og:image" content="/assets/himalaya.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23ff5a1f%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-style=%27italic%27 font-size=%2730%27 fill=%27white%27 text-anchor=%27middle%27%3Emt%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{--accent:#ff5a1f;--ink:#101012;--paper:#f6f3ec;--mute:#8b8a90;--panel:#161618;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfe0ea;font-family:Geist,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;touch-action:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.mono{font-family:'Geist Mono',monospace}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+
+/* ===================== ENTRY SCREEN ===================== */
+.entry{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(16,16,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .6s,visibility .6s}
+.entry.hide{opacity:0;visibility:hidden}
+.variant{display:none;width:min(1000px,92vw);text-align:center}
+.variant.on{display:block;animation:rise .6s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.kicker{font:500 11px 'Geist Mono';letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);display:inline-flex;gap:10px;align-items:center}
+.kicker::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,90,31,.25)}
+.big{font:700 clamp(40px,6.4vw,92px)/.92 Geist;letter-spacing:-.05em;margin:18px 0 10px}
+.big em{font:italic 400 1.1em 'Instrument Serif';letter-spacing:-.02em;color:var(--accent)}
+.sub{color:rgba(255,255,255,.72);font-size:16px;line-height:1.6;max-width:520px;margin:0 auto}
+
+/* Variant A — two doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;text-align:left}
+.door{background:rgba(22,22,24,.82);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:240px;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .3s,background .3s;position:relative;overflow:hidden}
+.door:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+.door.fly{background:var(--accent);border-color:transparent}
+.door .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.door.fly .ic{background:rgba(0,0,0,.15)}
+.door svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.door h3{font:600 28px/1 Geist;letter-spacing:-.04em}
+.door h3 em{font:italic 400 1.12em 'Instrument Serif'}
+.door p{font-size:14px;line-height:1.6;opacity:.75}
+.door .meta{margin-top:auto;display:flex;justify-content:space-between;font:500 11px 'Geist Mono';letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.door .go{position:absolute;right:24px;top:24px;font-size:22px;transition:transform .3s}
+.door:hover .go{transform:translate(4px,-4px)}
+
+/* Variant B — boarding passes */
+.passes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.pass{display:grid;grid-template-columns:1fr 92px;background:var(--paper);color:var(--ink);border-radius:16px;text-align:left;position:relative;transition:transform .35s cubic-bezier(.16,1,.3,1);overflow:hidden}
+.pass:hover{transform:rotate(-1.2deg) translateY(-6px)}
+.pass:nth-child(2):hover{transform:rotate(1.2deg) translateY(-6px)}
+.pass .m{padding:22px 22px 20px;border-right:2px dashed rgba(0,0,0,.18)}
+.pass .cls{font:500 10.5px 'Geist Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.pass .route{display:flex;align-items:center;gap:12px;margin:12px 0 14px;font:700 34px/1 Geist;letter-spacing:-.04em}
+.pass .route i{flex:1;height:1px;background:repeating-linear-gradient(90deg,#0004 0 6px,transparent 6px 11px);position:relative}
+.pass .route i::after{content:'✈';position:absolute;left:50%;top:-11px;font-size:15px;font-style:normal;transform:translateX(-50%)}
+.pass dl{display:grid;grid-template-columns:repeat(3,auto);gap:4px 18px;justify-content:start}
+.pass dt{font:500 9.5px 'Geist Mono';letter-spacing:.12em;text-transform:uppercase;color:#0008}
+.pass dd{font:600 14px Geist}
+.pass .stub{display:grid;place-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font:600 12px 'Geist Mono';letter-spacing:.2em;text-transform:uppercase}
+.pass.fly .stub{background:var(--accent);color:#fff}
+.pass .bar{display:flex;gap:2px;height:22px;margin-top:14px}
+.pass .bar b{background:var(--ink)}
+.pass::before,.pass::after{content:'';position:absolute;right:83px;width:18px;height:18px;border-radius:50%;background:rgba(40,40,44,.9)}
+.pass::before{top:-9px}.pass::after{bottom:-9px}
+
+/* Variant C — the question */
+.q{font:400 clamp(44px,7.4vw,108px)/.95 Geist;letter-spacing:-.055em;margin:20px 0 34px}
+.q b{font-weight:700}
+.q em{font:italic 400 1.1em 'Instrument Serif';color:var(--accent)}
+.qbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.qb{height:60px;padding:0 28px;border-radius:999px;font:500 17px Geist;display:inline-flex;align-items:center;gap:12px;transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.qb:hover{transform:translateY(-3px)}
+.qb.fast{border:1px solid rgba(255,255,255,.3)}
+.qb.fast:hover{background:rgba(255,255,255,.08)}
+.qb.fly{background:var(--accent);color:#fff}
+.qb small{font:500 11px 'Geist Mono';opacity:.75;letter-spacing:.06em}
+
+.vswitch{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;align-items:center;padding:5px;border-radius:999px;background:rgba(16,16,18,.75);border:1px solid var(--line);font:500 11px 'Geist Mono';letter-spacing:.04em}
+.vswitch span{padding:0 10px;opacity:.6}
+.vswitch button{height:28px;padding:0 12px;border-radius:999px;opacity:.7}
+.vswitch button.on{background:#fff;color:var(--ink);opacity:1}
+.loadnote{margin-top:22px;font:400 12px 'Geist Mono';color:rgba(255,255,255,.6)}
+
+/* ===================== HUD ===================== */
+.hud{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;transition:opacity .6s}
+.hud.on{opacity:1}
+.hud>*{pointer-events:auto}
+.tl{position:absolute;left:18px;top:16px;display:flex;gap:8px;align-items:center}
+.logo{height:36px;padding:0 14px 0 6px;border-radius:999px;background:rgba(16,16,18,.72);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;font:600 13px Geist;letter-spacing:-.01em}
+.logo i{width:24px;height:24px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font:600 10px Geist;font-style:normal}
+.pill{height:36px;padding:0 14px;border-radius:999px;background:rgba(16,16,18,.72);backdrop-filter:blur(10px);display:flex;align-items:center;gap:8px;font:500 12.5px Geist;transition:background .2s}
+.pill:hover{background:rgba(16,16,18,.9)}
+.progress{position:absolute;left:18px;top:62px;padding:10px 14px;border-radius:14px;background:rgba(16,16,18,.72);backdrop-filter:blur(10px);font:500 11px 'Geist Mono';letter-spacing:.06em}
+.progress .dots{display:flex;gap:6px;margin-top:8px}
+.progress .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);transition:background .3s}
+.progress .dots i.v{background:var(--accent)}
+.mini{position:absolute;right:18px;top:16px;width:170px;height:170px;border-radius:50%;overflow:hidden;background:rgba(16,16,18,.72);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.mini canvas{width:100%;height:100%}
+.alt{position:absolute;right:18px;top:196px;width:170px;text-align:center;font:500 11px 'Geist Mono';color:rgba(16,16,18,.75)}
+.keys{position:absolute;left:18px;bottom:18px;padding:12px 14px;border-radius:14px;background:rgba(16,16,18,.72);backdrop-filter:blur(10px);font:400 11.5px/1.9 'Geist Mono';color:rgba(255,255,255,.75)}
+.keys kbd{font:500 10.5px 'Geist Mono';border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:0 5px;margin-right:2px;color:#fff}
+.prompt{position:absolute;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;transition:all .35s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.prompt.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.prompt button{height:52px;padding:0 10px 0 22px;border-radius:999px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:14px;font:600 15px Geist;box-shadow:0 16px 40px -12px rgba(255,90,31,.7)}
+.prompt kbd{font:500 11px 'Geist Mono';background:rgba(0,0,0,.2);border-radius:999px;padding:8px 12px}
+.toast{position:absolute;left:50%;top:22px;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:rgba(16,16,18,.8);backdrop-filter:blur(10px);font:500 13px Geist;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.on{opacity:1}
+
+/* touch controls */
+.touch{display:none}
+@media (hover:none),(pointer:coarse){
+ .keys{display:none}.touch{display:block}
+ .mini{width:110px;height:110px}.alt{width:110px;top:132px}
+ .progress{top:60px}
+}
+.joy{position:absolute;left:22px;bottom:26px;width:130px;height:130px;border-radius:50%;background:rgba(16,16,18,.45);border:1px solid rgba(255,255,255,.2);touch-action:none}
+.joy b{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.85)}
+.ud{position:absolute;right:22px;bottom:30px;display:grid;gap:10px}
+.ud button{width:62px;height:62px;border-radius:50%;background:rgba(16,16,18,.55);border:1px solid rgba(255,255,255,.25);font:600 12px 'Geist Mono';touch-action:none}
+.ud button.on{background:var(--accent)}
+
+/* ===================== PANEL (stop content) ===================== */
+.panel-wrap{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(10,10,12,.35);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.panel-wrap.on{opacity:1;visibility:visible}
+.panel{width:min(720px,92vw);max-height:84vh;display:flex;flex-direction:column;background:var(--panel);border-radius:16px;box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 40px 100px -20px rgba(0,0,0,.8);overflow:hidden;transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.panel-wrap.on .panel{transform:none}
+.ptb{height:42px;flex:none;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid var(--line);position:relative}
+.ptb .l{display:flex;gap:8px}
+.ptb .l span{width:12px;height:12px;border-radius:50%}
+.ptb .t{position:absolute;left:0;right:0;text-align:center;font:500 12.5px Geist;color:rgba(255,255,255,.8);pointer-events:none}
+.pbody{padding:28px;overflow:auto}
+.pk{font:500 11px 'Geist Mono';letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.ph{font:600 clamp(28px,3.6vw,42px)/1 Geist;letter-spacing:-.045em;margin:10px 0 14px}
+.ph em{font:italic 400 1.1em 'Instrument Serif';letter-spacing:-.02em;color:var(--accent)}
+.pp{color:rgba(255,255,255,.7);line-height:1.7;font-size:15px;margin-bottom:12px}
+.pp strong{color:#fff;font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.pcard{background:#1d1d20;border:1px solid var(--line);border-radius:12px;padding:16px}
+.pcard h4{font:600 16px Geist;letter-spacing:-.02em;margin-bottom:6px}
+.pcard p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.55;margin-bottom:10px}
+.pcard ul{list-style:none;font-size:12.5px;color:rgba(255,255,255,.8);display:grid;gap:5px}
+.pcard li::before{content:'— ';color:var(--accent)}
+.pwork{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pwork div{aspect-ratio:4/5;border-radius:10px;display:grid;place-items:end start;padding:10px;font:500 10px 'Geist Mono';letter-spacing:.06em;text-transform:uppercase;position:relative;overflow:hidden}
+.pwork div::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.07) 10px 11px)}
+.pwork span{position:relative;background:rgba(0,0,0,.3);padding:3px 6px;border-radius:4px}
+.ptl{position:relative;padding-left:30px;margin-top:10px}
+.ptl::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:1.5px;background:linear-gradient(var(--accent),rgba(255,255,255,.15))}
+.ptl>div{position:relative;padding-bottom:20px}
+.ptl>div::before{content:'';position:absolute;left:-28px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid var(--accent);background:var(--panel)}
+.ptl small{font:500 11px 'Geist Mono';color:var(--mute)}
+.ptl h4{font:500 17px Geist;margin:3px 0 2px}
+.ptl p{font-size:13px;color:rgba(255,255,255,.6)}
+.plinks{display:grid;gap:8px;margin-top:16px}
+.plinks a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:12px;background:#1d1d20;border:1px solid var(--line);text-decoration:none;font:500 15px Geist;transition:border-color .2s,background .2s}
+.plinks a:hover{border-color:var(--accent);background:#221a17}
+.plinks a span{font:400 12px 'Geist Mono';color:var(--mute)}
+.about-row{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.about-row img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:46% 30%}
+.pfoot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font:400 11.5px 'Geist Mono';color:var(--mute);gap:10px;flex-wrap:wrap}
+.pfoot button{height:34px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);font:600 12.5px Geist}
+.ph-note{font:400 11px 'Geist Mono';color:var(--mute);margin-top:10px}
+
+/* ===================== QUICK VIEW ===================== */
+.quick{position:fixed;inset:0;z-index:40;background:#0b0b0d;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;touch-action:auto;user-select:text}
+.quick iframe{width:100%;height:100%;border:0;display:block}
+.quick.on{opacity:1;visibility:visible}
+.qtop{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(13,13,15,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.qtop .fly{height:38px;padding:0 16px;border-radius:999px;background:var(--accent);color:#fff;font:600 13px Geist;display:flex;gap:8px;align-items:center}
+.qwrap{max-width:1000px;margin:0 auto;padding:60px 5vw 100px}
+.qhero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;padding-bottom:50px;border-bottom:1px solid var(--line)}
+.qhero h1{font:700 clamp(48px,8vw,104px)/.86 Geist;letter-spacing:-.055em}
+.qhero h1 em{display:block;font:italic 400 1.1em 'Instrument Serif';letter-spacing:-.03em}
+.qhero h1 b{color:var(--accent);font-weight:400}
+.qhero img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.qhero p{color:rgba(255,255,255,.7);line-height:1.7;margin-top:20px}
+.qhero .roles{font:500 12px 'Geist Mono';color:var(--mute);margin-top:12px}
+.qsec{padding:46px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:30px}
+.qsec>h2{font:500 11px 'Geist Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:6px}
+.qsec h3{font:600 30px/1.05 Geist;letter-spacing:-.04em;margin-bottom:12px}
+.qsec h3 em{font:italic 400 1.1em 'Instrument Serif'}
+@media (max-width:760px){
+ .doors,.passes,.pgrid,.qhero,.qsec{grid-template-columns:1fr}.pwork{grid-template-columns:1fr 1fr}
+ .about-row{grid-template-columns:1fr}.about-row img{width:100px;height:100px}
+ .door{min-height:0}
+ .vswitch span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1" style="outline:none" aria-label="3D world: fly a helicopter around Manish Timsina's portfolio"></canvas>
+
+<!-- ===================== ENTRY ===================== -->
+<div class="entry" id="entry">
+  <!-- A: two doors -->
+  <div class="variant" data-v="A">
+    <div class="kicker">Manish Timsina · portfolio</div>
+    <div class="big">How do you want to <em>meet me?</em></div>
+    <p class="sub">Digital marketer, graphic designer and social media manager with a Computer Engineering background.</p>
+    <div class="doors">
+      <button class="door" data-go="quick"><span class="go">↗</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Quick <em>look</em></h3><p>Everything on one clean page: about, services, work, education and contact.</p><div class="meta"><span>~30 seconds</span><span>Read</span></div></button>
+      <button class="door fly" data-go="fly"><span class="go">↗</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M12 6v4M7 10h8a4 4 0 0 1 0 8H9l-2-3H4l1-5z"/></svg></span><h3>Take the <em>helicopter</em></h3><p>Fly over a little world and land at each stop to discover my work.</p><div class="meta"><span>~3 minutes</span><span>Play</span></div></button>
+    </div>
+  </div>
+  <!-- B: boarding passes -->
+  <div class="variant" data-v="B">
+    <div class="kicker">Welcome aboard</div>
+    <div class="big">Pick your <em>ticket.</em></div>
+    <p class="sub">Two ways to get to know Manish Timsina. Same destination.</p>
+    <div class="passes">
+      <button class="pass" data-go="quick"><div class="m"><div class="cls">Express lane</div><div class="route">YOU <i></i> MT</div><dl><dt>Duration</dt><dt>Mode</dt><dt>Gate</dt><dd>30 sec</dd><dd>Read</dd><dd>01</dd></dl><div class="bar" data-bar></div></div><div class="stub">Quick look</div></button>
+      <button class="pass fly" data-go="fly"><div class="m"><div class="cls">Scenic flight</div><div class="route">YOU <i></i> MT</div><dl><dt>Duration</dt><dt>Mode</dt><dt>Gate</dt><dd>3 min</dd><dd>Fly</dd><dd>02</dd></dl><div class="bar" data-bar></div></div><div class="stub">Board now</div></button>
+    </div>
+  </div>
+  <!-- C: the question -->
+  <div class="variant" data-v="C">
+    <div class="kicker">Manish Timsina · portfolio</div>
+    <div class="q">Got <b>30 seconds</b><br>or <em>3 minutes?</em></div>
+    <div class="qbtns">
+      <button class="qb fast" data-go="quick">30 seconds <small>QUICK LOOK</small></button>
+      <button class="qb fly" data-go="fly">3 minutes, let me fly <small>PLAY</small></button>
+    </div>
+  </div>
+  <div class="loadnote" id="loadnote" style="position:absolute;bottom:70px;left:0;right:0;text-align:center">loading the world…</div>
+</div>
+<div class="vswitch" id="vswitch"><span>Entry design (demo):</span><button class="on" data-v="A">A · Doors</button><button data-v="B">B · Tickets</button><button data-v="C">C · Question</button></div>
+
+<!-- ===================== HUD ===================== -->
+<div class="hud" id="hud">
+  <div class="tl"><div class="logo"><i>mt</i>Manish Timsina</div><button class="pill" id="toQuick">Quick look</button></div>
+  <div class="progress">EXPLORED <b id="vcount">0</b>/5<div class="dots" id="vdots"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="mini"><canvas id="mini" width="340" height="340"></canvas></div>
+  <div class="alt" id="alt">ALT 12 m</div>
+  <div class="keys"><kbd>W</kbd><kbd>S</kbd> forward / back<br><kbd>A</kbd><kbd>D</kbd> turn<br><kbd>Space</kbd> up · <kbd>Shift</kbd> down<br><kbd>Enter</kbd> land &amp; open</div>
+  <div class="toast" id="toast"></div>
+  <div class="prompt" id="prompt"><button id="promptBtn"><span id="promptTxt">Land at About</span><kbd>Enter</kbd></button></div>
+  <div class="touch">
+    <div class="joy" id="joy"><b id="knob"></b></div>
+    <div class="ud"><button id="upB">UP</button><button id="dnB">DOWN</button></div>
+  </div>
+</div>
+
+<!-- ===================== PANEL ===================== -->
+<div class="panel-wrap" id="pw"><div class="panel" role="dialog" aria-modal="true">
+  <div class="ptb"><div class="l"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div><span class="t" id="pt"></span></div>
+  <div class="pbody" id="pb"></div>
+  <div class="pfoot"><span id="pnext"></span><button id="pclose">Back to flying · Esc</button></div>
+</div></div>
+
+<!-- ===================== QUICK VIEW ===================== -->
+<div class="quick" id="quick">
+  <iframe id="qframe" title="Manish Timsina portfolio: Manish OS"></iframe>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------------- content (shared by panels + quick view) ---------------- */
+const SERVICES=[["Digital Marketing","Building digital strategies that help brands reach the right audience and communicate their value.",["Digital marketing strategy","Campaign planning","Audience research","Brand positioning","Marketing content","Campaign execution"]],
+["Graphic Design","Transforming ideas into compelling visual communication that captures attention and strengthens brand identity.",["Social media creatives","Promotional graphics","Brand identity","Marketing materials","Visual storytelling","Creative design"]],
+["Social Media Management","Managing digital platforms with a focus on consistent communication, engaging content, and strategic growth.",["Social media strategy","Content planning","Content scheduling","Platform management","Community engagement","Performance monitoring"]]];
+const WORK=[["Social Campaign","#3b3a8f"],["Promotional Posters","#c2410c"],["Brand Identity","#1f2937"],["Digital Campaign","#0f766e"],["Content Series","#7c2d92"],["Event Promotion","#9a3412"]];
+const HTML={
+ about:`<div class="about-row"><img src="assets/portrait-smile.webp" alt="Manish smiling"><div><div class="pk">Stop 01 · Home</div><div class="ph">More than just <em>creativity.</em></div>
+  <p class="pp">I'm Manish Timsina, a digital creative with a background in <strong>Computer Engineering</strong> and more than <strong>1.5 years</strong> of experience in digital marketing, graphic design and social media management.</p>
+  <p class="pp">I enjoy combining creativity with strategy to turn ideas into meaningful digital experiences, helping brands communicate better and build stronger connections with their audiences.</p></div></div>`,
+ services:`<div class="pk">Stop 02 · Billboards</div><div class="ph">Creativity with a <em>strategic purpose.</em></div><div class="pgrid">${SERVICES.map(([t,d,l])=>`<div class="pcard"><h4>${t}</h4><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`,
+ work:`<div class="pk">Stop 03 · Gallery</div><div class="ph">Less talk. <em>More creative work.</em></div><p class="pp">Your real designs go here. These are placeholders.</p><div class="pwork">${WORK.map(([t,c])=>`<div style="background:${c}"><span>${t}</span></div>`).join('')}</div>`,
+ education:`<div class="pk">Stop 04 · College</div><div class="ph">Built on technology. <em>Driven by creativity.</em></div><p class="pp">My academic journey in Computer Engineering helped me develop a technical mindset and problem-solving approach. Over time, my interest in creativity, visual communication and digital platforms led me into digital marketing, graphic design and social media management.</p>
+  <div class="ptl"><div><small>BACHELOR'S</small><h4>Bachelor of Computer Engineering</h4><p>Khwopa Engineering College</p></div><div><small>HIGHER SECONDARY</small><h4>+2 Science</h4><p>Devi Secondary School · Birtamod, Jhapa, Nepal</p></div><div><small>SECONDARY</small><h4>SEE</h4><p>Shree Naya Namuna Ma.Vi. · Phidim-1, Panchthar, Nepal</p></div></div>`,
+ contact:`<div class="pk">Stop 05 · Post office</div><div class="ph">Have an idea? <em>Let's make it happen.</em></div><p class="pp">Have a project in mind, need creative support, or simply want to collaborate? Let's start a conversation.</p>
+  <div class="plinks"><a href="mailto:manishtimsina23@gmail.com">Email <span>manishtimsina23@gmail.com</span></a><a href="https://www.instagram.com/manishx_23/" target="_blank" rel="noopener">Instagram <span>@manishx_23</span></a><a href="https://wa.me/9779712037289" target="_blank" rel="noopener">WhatsApp <span>+977 9712037289</span></a></div>`
+};
+const STOPS=[
+ {id:'about',name:'Home',label:'ABOUT',title:'About Manish',x:-70,z:-20},
+ {id:'services',name:'Billboards',label:'SERVICES',title:'Services',x:-15,z:-85},
+ {id:'work',name:'Gallery',label:'WORK',title:'Selected work',x:70,z:-55},
+ {id:'education',name:'College',label:'EDUCATION',title:'education.log',x:75,z:45},
+ {id:'contact',name:'Post office',label:'CONTACT',title:'Contact',x:-10,z:80},
+];
+
+/* ---------------- entry variants ---------------- */
+$$('[data-bar]').forEach(b=>b.innerHTML=Array.from({length:38},()=>`<b style="width:${[1,1,2,3][Math.random()*4|0]}px"></b>`).join(''));
+const qs=new URLSearchParams(location.search);
+let variant=qs.get('entry')||'C';   // chosen design: C · Question
+if(!qs.has('compare'))$('#vswitch').style.display='none';   // add ?compare to the URL to see A/B/C again
+function setVariant(v){variant=v;$$('.variant').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.vswitch button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+setVariant(variant);
+$$('.vswitch button').forEach(b=>b.onclick=()=>setVariant(b.dataset.v));
+let mode='entry';
+$$('[data-go]').forEach(b=>b.onclick=()=>b.dataset.go==='fly'?startFly():openQuick());
+/* quick look = the Manish OS design, loaded on first use */
+function openQuick(){mode='quick';const f=$('#qframe');if(!f.src)f.src='os.html';
+  $('#entry').classList.add('hide');$('#vswitch').style.display='none';$('#quick').classList.add('on');$('#hud').classList.remove('on');$('#prompt').classList.remove('on');if(panelOpen)closePanel();setTimeout(()=>f.focus(),300)}
+/* Manish OS asks to switch to flying (its dock "Fly" icon / terminal "fly") */
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='mt-fly')startFly()});
+function startFly(){if(!worldReady){$('#loadnote').textContent='the world is still loading… one second';return}
+  $('#qframe').blur();$('#c').focus({preventScroll:true});   // pull keyboard focus out of the Manish OS frame
+  mode='fly';$('#entry').classList.add('hide');$('#vswitch').style.display='none';$('#quick').classList.remove('on');$('#hud').classList.add('on');toast('Fly to the glowing beacons · land to open each stop',4000)}
+$('#toQuick').onclick=openQuick;
+
+/* ===================== THREE.JS WORLD — handcrafted Kathmandu Valley ===================== */
+const canvas=$('#c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.58;
+const scene=new THREE.Scene();
+const HAZE=new THREE.Color('#c9d5dc');
+scene.fog=new THREE.Fog(HAZE,380,2900);
+const camera=new THREE.PerspectiveCamera(55,1,0.5,6000);
+
+/* ---------- realistic sky (atmospheric scattering) + image-based lighting ---------- */
+const SUN_OFF=new THREE.Vector3(-150,115,95);          // direction the sunlight comes from (late-morning sun)
+const SUN_DIR=SUN_OFF.clone().normalize();
+function makeSky(){const s=new Sky();s.scale.setScalar(5000);const u=s.material.uniforms;
+  u.turbidity.value=7;u.rayleigh.value=1.6;u.mieCoefficient.value=.006;u.mieDirectionalG.value=.82;u.sunPosition.value.copy(SUN_DIR);return s}
+scene.add(makeSky());
+const pmrem=new THREE.PMREMGenerator(renderer);const envScene=new THREE.Scene();envScene.add(makeSky());
+scene.environment=pmrem.fromScene(envScene,0,1,6000).texture;scene.environmentIntensity=.55;
+
+const hemi=new THREE.HemisphereLight('#dbe9f5','#6b5f48',.55);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff1db',3.2);sun.position.copy(SUN_OFF);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-150,right:150,top:150,bottom:-150,near:10,far:500});sun.shadow.bias=-0.0004;sun.shadow.normalBias=.4;
+scene.add(sun,sun.target);
+
+/* ---------- helpers ---------- */
+const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.9,metalness:o.m??0,flatShading:!!o.flat});
+const add=(geo,m,x=0,y=0,z=0,o={})=>{const me=new THREE.Mesh(geo,m);me.position.set(x,y,z);me.castShadow=o.cast!==false;me.receiveShadow=true;(o.parent||scene).add(me);return me};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+let seed=7;const srand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const occupied=[];   // [x,z,radius] of buildings/monuments so nothing overlaps
+const hash=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
+function vnoise(x,z){const xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+  const a=hash(xi,zi),b=hash(xi+1,zi),c=hash(xi,zi+1),d=hash(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fbm(x,z,o=5){let s=0,a=.5,f=1;for(let i=0;i<o;i++){s+=a*vnoise(x*f,z*f);f*=2.03;a*=.5}return s}
+const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function distSeg(px,pz,a,b){const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz;let t=((px-a.x)*dx+(pz-a.z)*dz)/l2;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(a.x+t*dx),pz-(a.z+t*dz))}
+/* box-projected UVs in world units so bricks/windows keep the same size on every building */
+function boxUV(geo,tw,th){const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));
+    if(ny>.5)uv.setXY(i,x/tw,z/th);else if(nx>.5)uv.setXY(i,z/tw,y/th);else uv.setXY(i,x/tw,y/th)}uv.needsUpdate=true;return geo}
+
+/* ---------- procedural textures (drawn in code, no downloads) ---------- */
+const MAXA=renderer.capabilities.getMaxAnisotropy();
+function canvasTex(w,h,draw,repeat=true){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXA;if(repeat)t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const speckle=(g,w,h,n,cols)=>{for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.globalAlpha=.08+Math.random()*.1;g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}g.globalAlpha=1};
+function drawBricks(g,w,h,y0=0,y1=h){const bh=11,bw=30;const reds=['#9a4227','#8a3a20','#a24a2c','#7e351d','#93402a','#a85234'];
+  g.fillStyle='#5b2c1a';g.fillRect(0,y0,w,y1-y0);
+  for(let y=y0,r=0;y<y1;y+=bh,r++)for(let x=-(r%2)*bw/2;x<w;x+=bw){g.fillStyle=reds[(Math.random()*reds.length)|0];g.fillRect(x+1,y+1,bw-2,bh-2)}}
+/* Newari wall: red brick + carved wooden window (one storey = 3.2 x 3.0 m) */
+const newariTex=canvasTex(256,240,(g,w,h)=>{drawBricks(g,w,h);
+  g.fillStyle='#3a2415';g.fillRect(0,226,w,14);                       // floor beam
+  g.fillStyle='#2b1a0e';g.fillRect(62,34,132,10);                     // lintel (tundal)
+  g.fillStyle='#4a2e1a';g.fillRect(76,44,104,108);                    // frame
+  g.fillStyle='#1a1009';g.fillRect(86,54,84,88);                      // dark opening
+  g.strokeStyle='#5c3a22';g.lineWidth=3;for(let i=-90;i<100;i+=12){g.beginPath();g.moveTo(86+i,54);g.lineTo(86+i+88,142);g.stroke();g.beginPath();g.moveTo(170-i,54);g.lineTo(170-i-88,142);g.stroke()}
+  g.fillStyle='#4a2e1a';g.fillRect(76,44,104,8);g.fillRect(76,144,104,8);g.fillRect(76,44,8,108);g.fillRect(172,44,8,108);g.fillRect(124,44,8,108);
+  g.fillStyle='#2b1a0e';g.fillRect(70,152,116,8)});
+/* Modern concrete house wall (tinted per house) */
+const concreteTex=canvasTex(256,240,(g,w,h)=>{g.fillStyle='#ece9e3';g.fillRect(0,0,w,h);speckle(g,w,h,2500,['#9a958c','#ffffff','#b5ada0']);
+  g.fillStyle='rgba(120,110,95,.18)';g.fillRect(0,0,w,6);g.fillStyle='#d2ccc1';g.fillRect(0,228,w,12);   // slab edge
+  g.fillStyle='#cfc9be';g.fillRect(70,46,116,8);                                                          // sunshade
+  g.fillStyle='#8c949a';g.fillRect(78,58,100,96);g.fillStyle='#34434e';g.fillRect(84,64,88,84);
+  const gr=g.createLinearGradient(84,64,172,148);gr.addColorStop(0,'rgba(190,215,235,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(84,64,88,84);
+  g.strokeStyle='#2a2f33';g.lineWidth=3;for(let x=96;x<172;x+=14){g.beginPath();g.moveTo(x,64);g.lineTo(x,148);g.stroke()}
+  g.fillStyle='rgba(90,80,70,.25)';g.fillRect(80,154,96,30)});                                            // rain streak
+const roofTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#7d3420';g.fillRect(0,0,w,h);
+  for(let x=0;x<w;x+=16){const gr=g.createLinearGradient(x,0,x+16,0);gr.addColorStop(0,'#5e2615');gr.addColorStop(.5,'#a0482c');gr.addColorStop(1,'#6e2d1a');g.fillStyle=gr;g.fillRect(x,0,16,h);
+    for(let y=(x/16%2)*10;y<h;y+=20){g.fillStyle='rgba(40,15,8,.5)';g.fillRect(x,y,16,2)}}speckle(g,w,h,1500,['#3a2a20','#c9a080'])});
+const stoneTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#8f8a82';g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=32)for(let x=-((y/32)%2)*24;x<w;x+=48){const v=130+Math.random()*40|0;g.fillStyle=`rgb(${v},${v-4},${v-10})`;g.fillRect(x+2,y+2,44,28)}speckle(g,w,h,3000,['#5d5850','#c8c2b8'])});
+const plasterTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#f3f0ea';g.fillRect(0,0,w,h);speckle(g,w,h,3000,['#d9d2c5','#ffffff','#c9bfae'])});
+const grassTex=canvasTex(256,256,(g,w,h)=>{for(let x=0;x<w;x+=32){g.fillStyle=(x/32)%2?'#5f7d3c':'#56743a';g.fillRect(x,0,32,h)}speckle(g,w,h,5000,['#3f5a26','#8aa35f','#a5945f'])});
+const asphaltTex=canvasTex(128,256,(g,w,h)=>{g.fillStyle='#45474a';g.fillRect(0,0,w,h);speckle(g,w,h,4000,['#2a2b2d','#6a6c6f','#5a5048']);
+  g.fillStyle='#d9d4c4';g.fillRect(62,0,4,110);g.fillStyle='rgba(220,215,200,.6)';g.fillRect(4,0,3,h);g.fillRect(w-7,0,3,h)});
+/* Buddha eyes for the stupas (whitewashed harmika, gold band, eyes, third eye, nose curl) */
+const eyesTex=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f1ede4';g.fillRect(0,0,w,h);g.fillStyle='#c6923b';g.fillRect(0,0,w,64);
+  g.fillStyle='#e9c46a';g.fillRect(0,56,w,8);
+  const eye=(cx)=>{g.beginPath();g.moveTo(cx-80,260);g.bezierCurveTo(cx-40,212,cx+40,212,cx+80,260);g.bezierCurveTo(cx+40,282,cx-40,282,cx-80,260);g.fillStyle='#fff';g.fill();g.lineWidth=7;g.strokeStyle='#111';g.stroke();
+    g.beginPath();g.arc(cx+6,252,19,0,7);g.fillStyle='#1f3a7a';g.fill();g.beginPath();g.arc(cx+6,252,9,0,7);g.fillStyle='#000';g.fill();
+    g.beginPath();g.moveTo(cx-86,206);g.quadraticCurveTo(cx,160,cx+86,206);g.lineWidth=9;g.stroke()};
+  eye(150);eye(362);g.beginPath();g.arc(256,170,10,0,7);g.fillStyle='#c0392b';g.fill();
+  g.beginPath();g.moveTo(266,300);g.bezierCurveTo(300,300,300,340,262,344);g.bezierCurveTo(232,348,238,380,256,396);g.lineWidth=10;g.strokeStyle='#111';g.stroke()},false);
+
+const newariM=new THREE.MeshStandardMaterial({map:newariTex,roughness:.92});
+const roofM=new THREE.MeshStandardMaterial({map:roofTex,roughness:.8});
+const stoneM=new THREE.MeshStandardMaterial({map:stoneTex,roughness:.95});
+const plasterM=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.85});
+const goldM=new THREE.MeshStandardMaterial({color:'#d9a441',roughness:.28,metalness:1});
+const bronzeM=new THREE.MeshStandardMaterial({color:'#8b6a3e',roughness:.4,metalness:.8});
+const woodM=mat('#4a2e1a',{r:.8});
+const slabM=new THREE.MeshStandardMaterial({map:stoneTex,color:'#d8d2c8',roughness:.95});
+const tankM=mat('#1d1d1f',{r:.5});
+const TINTS=['#d9d0bf','#d8b3a4','#b5c4cc','#c3cfb4','#d9c48e','#e4e0d8','#c9b2c2','#dcb98f'].map(c=>new THREE.MeshStandardMaterial({map:concreteTex,color:c,roughness:.9}));
+
+/* ---------- terrain: flat valley floor, green hills all around, Himalaya to the north ---------- */
+function H(x,z){const r=Math.hypot(x,z);if(r<208)return 0;
+  let h=smooth(208,380,r)*(14+fbm(x*.006,z*.006)*78);
+  const north=Math.max(0,-z/r),mm=smooth(950,1300,r)*Math.pow(north,.5);
+  if(mm>0){let rg=0,a=1,f=.0032;for(let i=0;i<5;i++){let n=vnoise(x*f+31,z*f+17);n=1-Math.abs(2*n-1);rg+=n*n*a;a*=.5;f*=2.15}h+=mm*(260+rg*760)}
+  h+=smooth(400,720,r)*(1-mm)*fbm(x*.004+5,z*.004)*110;return h}
+(function terrain(){const S=3400,N=300;const geo=new THREE.PlaneGeometry(S,S,N,N);geo.rotateX(-Math.PI/2);
+  const p=geo.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,H(p.getX(i),p.getZ(i)));geo.computeVertexNormals();
+  const n=geo.attributes.normal,col=new Float32Array(p.count*3),c=new THREE.Color(),c2=new THREE.Color();
+  const urban=new THREE.Color('#9d8f78'),field=['#7f8f4a','#93a05a','#a99c5e','#6f8443','#b0a568'].map(x=>new THREE.Color(x)),
+    forest=new THREE.Color('#3a5631'),forest2=new THREE.Color('#2f4a2b'),terr=new THREE.Color('#7e8d4f'),rock=new THREE.Color('#857b70'),snow=new THREE.Color('#f3f6f9');
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=p.getY(i),r=Math.hypot(x,z),ny=n.getY(i);
+    if(r<208){const k=smooth(130,190,r);c.copy(urban).lerp(field[(hash(Math.floor(x/26),Math.floor(z/26))*5)|0],k);c.multiplyScalar(.9+vnoise(x*.08,z*.08)*.2)}
+    else{c.copy(forest).lerp(forest2,vnoise(x*.03,z*.03));if(ny>.86&&y<110)c.lerp(terr,.75*smooth(.86,.95,ny));
+      if(y>170)c.lerp(rock,smooth(170,260,y));if(y>420+fbm(x*.01,z*.01)*110&&ny>.45)c.copy(snow).lerp(c2.set('#b9c4cf'),1-smooth(.5,.8,ny))}
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97}));m.receiveShadow=true;m.userData.keep=true;scene.add(m)})();
+
+/* ---------- canvas text textures (words painted on the ground) ---------- */
+function textTex(lines,w=2048,h=512){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.textAlign='center';g.textBaseline='middle';
+  lines.forEach(l=>{g.font=l.font;g.fillStyle=l.color;g.globalAlpha=l.alpha??1;g.fillText(l.text,w/2,l.y*h)});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=MAXA;return t}
+function groundText(tex,w,h,x,z,rot=0,y=.12){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:1,depthWrite:false}));
+  m.rotation.x=-Math.PI/2;m.rotation.z=rot;m.position.set(x,y,z);m.receiveShadow=true;scene.add(m);return m}
+
+/* ---------- Ring Road (loop through the stops) + roads from the centre ---------- */
+const SEGS=[];STOPS.forEach((st,i)=>{SEGS.push([st,STOPS[(i+1)%STOPS.length],7]);SEGS.push([{x:0,z:0},st,6])});
+const roadM=new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.9});
+SEGS.forEach(([a,b,w])=>{const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz);const geo=new THREE.PlaneGeometry(w,L);
+  const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,uv.getY(i)*L/9);
+  const m=new THREE.Mesh(geo,roadM);m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(dx,dz);m.position.set((a.x+b.x)/2,.12,(a.z+b.z)/2);m.receiveShadow=true;scene.add(m)});
+const nearRoad=(x,z,pad)=>SEGS.some(([a,b,w])=>distSeg(x,z,a,b)<w/2+pad);
+
+/* ---------- Bagmati river on the east side ---------- */
+const RIVER=new THREE.CatmullRomCurve3([[120,-168],[150,-110],[163,-40],[160,30],[150,95],[118,152]].map(([x,z])=>new THREE.Vector3(x,0,z)));
+const RIVPTS=RIVER.getSpacedPoints(80);
+function ribbon(pts,w,y,material){const pos=[],uv=[],idx=[];pts.forEach((p,i)=>{const q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];
+    const dx=q.x-o.x,dz=q.z-o.z,l=Math.hypot(dx,dz)||1,nx=-dz/l*w/2,nz=dx/l*w/2;pos.push(p.x+nx,y,p.z+nz,p.x-nx,y,p.z-nz);uv.push(0,i/4,1,i/4);
+    if(i<pts.length-1){const k=i*2;idx.push(k,k+2,k+1,k+1,k+2,k+3)}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+  const m=new THREE.Mesh(g,material);m.receiveShadow=true;scene.add(m);return m}
+ribbon(RIVPTS,22,.05,mat('#a89a7c',{r:1})).userData.keep=true;
+ribbon(RIVPTS,10,.09,new THREE.MeshStandardMaterial({color:'#5d7a80',roughness:.12,metalness:.25})).userData.keep=true;
+const nearRiver=(x,z,pad)=>RIVPTS.some(p=>Math.hypot(p.x-x,p.z-z)<11+pad);
+
+/* ---------- Tundikhel: open green ground in the centre, name painted on it ---------- */
+{const g=new THREE.PlaneGeometry(100,58);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*6,uv.getY(i)*3.5);
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));m.rotation.x=-Math.PI/2;m.position.set(0,.1,6);m.receiveShadow=true;scene.add(m);occupied.push([0,6,40])}
+
+/* ---------- building builders ---------- */
+function prismRoof(w,d,h,matl){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return boxUV(g,2.2,2.2)}
+function wallBox(w,h,d,tw=3.2,th=3){const g=new THREE.BoxGeometry(w,h,d);g.translate(0,h/2,0);return boxUV(g,tw,th)}
+function newariHouse(x,z,rot,w,d,st){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const h=st*3;
+  add(wallBox(w,h,d),newariM,0,0,0,{parent:g});add(prismRoof(w+1.6,d+1.4,Math.max(1.6,w*.32),roofM),roofM,0,h,0,{parent:g});
+  occupied.push([x,z,Math.max(w,d)/2+1]);return g}
+function concreteHouse(x,z,rot,w,d,st,tint){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);const h=st*3,T=TINTS[tint%TINTS.length];
+  add(wallBox(w,h,d),T,0,0,0,{parent:g});add(new THREE.BoxGeometry(w+.5,.35,d+.5),slabM,0,h+.17,0,{parent:g});
+  add(new THREE.CylinderGeometry(.75,.75,1.5,12),srand()<.8?tankM:mat('#2f5aa8',{r:.5}),w/2-1.2,h+1.1,-d/2+1.2,{parent:g});
+  if(srand()<.6)add(wallBox(2.6,2.6,2.8),T,-w/2+1.6,h+.35,d/2-1.7,{parent:g});
+  occupied.push([x,z,Math.max(w,d)/2+1]);return g}
+/* tiered pagoda (Newari temple): stepped plinth + shrinking storeys + roofs + gold pinnacle */
+function pagoda(x,z,{tiers=3,base=7,steps=3,stepH=1.4,roofMat=roofM,plinthMat=stoneM,rot=0}={}){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+  let y=0;for(let i=0;i<steps;i++){const s=base*1.9+(steps-i-1)*base*.55;add(wallBox(s,stepH,s,2.5,2.5),plinthMat,0,y,0,{parent:g});y+=stepH}
+  let w=base;for(let t=0;t<tiers;t++){const wh=t?2.2:3.2;add(wallBox(w,wh,w),newariM,0,y,0,{parent:g});y+=wh;
+    const R=(w/2+1.6)*Math.SQRT2,rh=Math.max(1.3,w*.32);const roof=add(new THREE.CylinderGeometry(w*.42*Math.SQRT2*.5,R,rh,4,1),roofMat,0,y+rh/2-.2,0,{parent:g});roof.rotation.y=Math.PI/4;
+    y+=rh-.5;w*=.72}
+  add(new THREE.CylinderGeometry(.25,.6,1.6,8),goldM,0,y+.8,0,{parent:g});add(new THREE.SphereGeometry(.45,10,8),goldM,0,y+1.9,0,{parent:g});
+  add(new THREE.ConeGeometry(.22,1.2,8),goldM,0,y+2.8,0,{parent:g});return g}
+/* stupa: terraces + whitewashed dome + harmika with Buddha eyes + 13 gold rings */
+function stupa(x,z,y0,{dome=16,terr=[64,54,44],ring=13}={}){const g=new THREE.Group();g.position.set(x,y0,z);scene.add(g);let y=0;
+  terr.forEach(s=>{add(wallBox(s,2.4,s,4,2.4),plasterM,0,y,0,{parent:g});add(new THREE.BoxGeometry(s+.4,.35,s+.4),stoneM,0,y+2.4,0,{parent:g});y+=2.6});
+  add(new THREE.CylinderGeometry(dome*1.05,dome*1.08,1.6,48),plasterM,0,y+.8,0,{parent:g});y+=1.6;
+  add(new THREE.SphereGeometry(dome,48,24,0,Math.PI*2,0,Math.PI/2),plasterM,0,y,0,{parent:g});y+=dome*.97;
+  const hs=dome*.42;const eyesM=new THREE.MeshStandardMaterial({map:eyesTex,roughness:.8});
+  const harm=add(new THREE.BoxGeometry(hs,hs*.95,hs),[eyesM,eyesM,goldM,goldM,eyesM,eyesM],0,y+hs*.47,0,{parent:g});y+=hs*.95;
+  for(let i=0;i<ring;i++){const r=hs*.48*(1-i/(ring+4));add(new THREE.CylinderGeometry(r*.9,r,hs*.16,16),goldM,0,y+hs*.08,0,{parent:g});y+=hs*.17}
+  add(new THREE.CylinderGeometry(hs*.6,hs*.6,.25,20),goldM,0,y+.3,0,{parent:g});add(new THREE.ConeGeometry(hs*.12,hs*.55,10),goldM,0,y+hs*.35,0,{parent:g});
+  return {g,top:new THREE.Vector3(x,y0+y+hs*.3,z),base:terr[0]}}
+/* prayer flags strung from a point down to the ground */
+const FLAG_M=['#2c5fb3','#f4f4f0','#c0392b','#2e8b57','#f1c40f'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,side:THREE.DoubleSide}));
+const wirePts=[];
+function flagLine(a,b,n=26,sag=2){let prev=null;for(let i=0;i<=n;i++){const t=i/n,p=new THREE.Vector3().lerpVectors(a,b,t);p.y-=Math.sin(Math.PI*t)*sag;
+  if(prev)wirePts.push(prev.x,prev.y,prev.z,p.x,p.y,p.z);prev=p;if(i&&i<n){const f=add(new THREE.PlaneGeometry(.8,1),FLAG_M[i%5],p.x,p.y-.55,p.z,{cast:false});f.lookAt(p.x+(b.z-a.z),p.y-.55,p.z-(b.x-a.x))}}}
+
+/* ---------- monuments ---------- */
+const PAG={x:-100,z:-60};   // Kathmandu Durbar Square
+const MON={};
+(function monuments(){
+  // Boudhanath (east) with a ring of houses around it
+  const B={x:96,z:112};const bs=stupa(B.x,B.z,0,{dome:15,terr:[58,48,38]});MON.boudha=B;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>flagLine(bs.top,new THREE.Vector3(B.x+sx*29,2.6,B.z+sz*29),34,3));
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2,r=46;const hx=B.x+Math.cos(a)*r,hz=B.z+Math.sin(a)*r;if(nearRoad(hx,hz,5))continue;
+    (i%3?concreteHouse:newariHouse)(hx,hz,-a-Math.PI/2,7,6,2+(i%3),i)}
+  occupied.push([B.x,B.z,52]);
+  // Swayambhunath on its forested hill (west)
+  const S={x:-152,z:28};MON.swayambhu=S;
+  const hg=new THREE.CylinderGeometry(6,50,34,40,8);const hp=hg.attributes.position;
+  for(let i=0;i<hp.count;i++){const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);if(y>-16.9&&y<16.9){const k=1+(vnoise(x*.15+3,z*.15+y*.1)-.5)*.25;hp.setX(i,x*k);hp.setZ(i,z*k)}}
+  hg.translate(0,17,0);hg.computeVertexNormals();const hill=add(hg,mat('#4b6a3a',{r:.95}),S.x,0,S.z);hill.userData.keep=true;
+  const st=add(new THREE.BoxGeometry(60,.9,3.2),stoneM,S.x+27,17.4,S.z);st.rotation.z=-Math.atan2(34,44);
+  stupa(S.x,S.z,34,{dome:7,terr:[14,11],ring:13});
+  add(new THREE.ConeGeometry(2,8,4),plasterM,S.x-9,38,S.z+4).rotation.y=Math.PI/4;add(new THREE.ConeGeometry(2,8,4),plasterM,S.x-9,38,S.z-4).rotation.y=Math.PI/4;
+  occupied.push([S.x,S.z,56]);
+  // Dharahara tower beside Tundikhel
+  const D={x:60,z:10};MON.dharahara=D;
+  add(wallBox(13,2,13,2.5,2),stoneM,D.x,0,D.z);add(new THREE.CylinderGeometry(2.5,3.5,44,8),plasterM,D.x,24,D.z);
+  add(new THREE.CylinderGeometry(4.6,4.6,.7,8),plasterM,D.x,41,D.z);add(new THREE.CylinderGeometry(4.6,4.6,1.1,8,1,true),new THREE.MeshStandardMaterial({color:'#e9e4da',roughness:.8,side:THREE.DoubleSide}),D.x,41.9,D.z);
+  add(new THREE.CylinderGeometry(2.1,2.5,7,8),plasterM,D.x,45.5,D.z);add(new THREE.SphereGeometry(2.6,16,10,0,Math.PI*2,0,Math.PI/2),bronzeM,D.x,49,D.z);
+  add(new THREE.ConeGeometry(.35,4.5,8),goldM,D.x,53.6,D.z);occupied.push([D.x,D.z,10]);
+  // Nyatapola: five-tier temple on a five-step brick plinth (Bhaktapur, east)
+  const N={x:100,z:16};MON.nyatapola=N;
+  const ng=pagoda(N.x,N.z,{tiers:5,base:7,steps:5,stepH:2.2,plinthMat:newariM,rot:Math.PI/2});
+  for(let i=0;i<5;i++){const s=7*1.9+(4-i)*7*.55;[-1.6,1.6].forEach(o=>add(new THREE.BoxGeometry(.9,1.6,.9),stoneM,-s/2-.2,i*2.2+2.2+.8,o,{parent:ng}))}
+  add(new THREE.BoxGeometry(14,.6,3),stoneM,N.x+10,5.5,N.z).rotation.z=Math.atan2(11,14);
+  occupied.push([N.x,N.z,17]);
+  // Kathmandu Durbar Square: stone plaza, temples, palace
+  {const g=new THREE.PlaneGeometry(50,50);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*12,uv.getY(i)*12);
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:stoneTex,roughness:.95}));m.rotation.x=-Math.PI/2;m.position.set(PAG.x,.1,PAG.z);m.receiveShadow=true;scene.add(m)}
+  pagoda(PAG.x-10,PAG.z-8,{tiers:3,base:6.5,steps:4,stepH:1.5});pagoda(PAG.x+11,PAG.z-6,{tiers:2,base:5.5,steps:3});pagoda(PAG.x-6,PAG.z+14,{tiers:2,base:5,steps:3});
+  pagoda(PAG.x-21,PAG.z+5,{tiers:3,base:5.5,steps:6,stepH:1.6,roofMat:new THREE.MeshStandardMaterial({color:'#c9973e',roughness:.35,metalness:.85})});
+  newariHouse(PAG.x+4,PAG.z-27,0,34,9,4);newariHouse(PAG.x+20,PAG.z+12,Math.PI/2,14,9,3);
+  occupied.push([PAG.x,PAG.z,30]);
+  // Pashupatinath by the Bagmati: gold-roofed temple + ghats
+  const P={x:146,z:-28};MON.pashupati=P;
+  pagoda(P.x,P.z,{tiers:2,base:8,steps:2,stepH:1.2,roofMat:goldM,rot:Math.PI/2});
+  for(let i=0;i<5;i++)add(wallBox(2.2,.6*(5-i),26,2,2),stoneM,P.x+9+i*2.2,0,P.z);
+  occupied.push([P.x,P.z,18]);
+})();
+
+/* ---------- stops: landmark + helipad + beacon ---------- */
+function helipad(x,z){const p=add(new THREE.CircleGeometry(8,40),mat('#3d4045',{r:.85}),x,.15,z,{cast:false});p.rotation.x=-Math.PI/2;
+  groundText(textTex([{text:'H',font:'800 380px Geist, sans-serif',color:'#ffffff',y:.52}],512,512),9,9,x,z,0,.2);
+  const ring=add(new THREE.RingGeometry(7.2,8,48),new THREE.MeshBasicMaterial({color:'#ff5a1f'}),x,.22,z,{cast:false});ring.rotation.x=-Math.PI/2;return ring}
+function posterTex(title,col,sub='YOUR WORK'){const c=document.createElement('canvas');c.width=512;c.height=640;const g=c.getContext('2d');g.fillStyle=col;g.fillRect(0,0,512,640);
+  g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=2;for(let i=-640;i<640;i+=22){g.beginPath();g.moveTo(i,0);g.lineTo(i+640,640);g.stroke()}
+  g.fillStyle='#fff';g.font='700 46px Geist, sans-serif';g.fillText(title,32,560);g.font='500 22px "Geist Mono", monospace';g.globalAlpha=.7;g.fillText(sub,32,600);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const frameM=mat('#2b2d30',{r:.5,m:.6});
+function billboard(x,z,rot,tex,w=14,h=7,y=7){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+  add(new THREE.BoxGeometry(.5,y,.5),frameM,-w/3,y/2,0,{parent:g});add(new THREE.BoxGeometry(.5,y,.5),frameM,w/3,y/2,0,{parent:g});
+  add(new THREE.BoxGeometry(w+.6,h+.6,.4),frameM,0,y+h/2,-.1,{parent:g});
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tex,roughness:.7}));face.position.set(0,y+h/2,.12);face.castShadow=true;g.add(face);return g}
+const loader=new THREE.TextureLoader();
+function photoTex(src){const t=loader.load(src);t.colorSpace=THREE.SRGBColorSpace;return t}
+function bannerTex(text,bg='#101012',fg='#ffffff',accent='#ff5a1f'){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1024,512);
+  g.fillStyle=accent;g.fillRect(0,0,1024,14);g.fillStyle=fg;g.font='700 92px Geist, sans-serif';g.textBaseline='middle';
+  const words=text.split(' ');if(words.length>1&&g.measureText(text).width>900){g.fillText(words[0],60,200);g.font='italic 400 120px "Instrument Serif", serif';g.fillText(words.slice(1).join(' '),60,330)}else g.fillText(text,60,256);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const BUILD={
+ about(s){newariHouse(s.x-17,s.z,Math.PI/2,9,8,4);billboard(s.x-12,s.z-14,Math.PI/2-.3,photoTex('assets/portrait-smile.webp'),12,8,4)},
+ services(s){SERVICES.forEach((sv,i)=>billboard(s.x-18+i*18,s.z-16,0,bannerTex(sv[0]),15,7.5,6))},
+ work(s){concreteHouse(s.x+18,s.z,0,12,18,2,5);
+   WORK.slice(0,4).forEach(([t,c],i)=>{const a=-1+i*.66;billboard(s.x+Math.cos(a+Math.PI)*16,s.z+Math.sin(a+Math.PI)*16,-(a+Math.PI)-Math.PI/2,posterTex(t,c),5,6.25,2.5)})},
+ education(s){const g=concreteHouse(s.x+17,s.z+4,-Math.PI/2,26,11,4,5);
+   add(new THREE.CylinderGeometry(.15,.15,10,6),mat('#555'),s.x+10,5,s.z-10);
+   add(new THREE.PlaneGeometry(3,2),new THREE.MeshStandardMaterial({color:'#ff5a1f',side:THREE.DoubleSide}),s.x+11.5,9,s.z-10);
+   [['SEE',-26],['+2',-18],['BE',-10]].forEach(([t,d])=>{const st=add(new THREE.BoxGeometry(3,3,1.2),stoneM,s.x+d,1.5,s.z-14);
+     const lab=new THREE.Mesh(new THREE.PlaneGeometry(2.8,1.6),new THREE.MeshBasicMaterial({map:textTex([{text:t,font:'800 300px Geist, sans-serif',color:'#101012',y:.55}],1024,512),transparent:true}));lab.position.set(0,0,.62);st.add(lab)})},
+ contact(s){const g=new THREE.Group();g.position.set(s.x,0,s.z-17);scene.add(g);
+   add(wallBox(18,7,9),newariM,0,0,0,{parent:g});add(new THREE.BoxGeometry(18.6,.6,9.6),plasterM,0,7.3,0,{parent:g});
+   const sign=new THREE.Mesh(new THREE.PlaneGeometry(10,2.6),new THREE.MeshBasicMaterial({map:textTex([{text:'POST · CONTACT',font:'700 150px Geist, sans-serif',color:'#ffffff',y:.55}],2048,512),transparent:true}));sign.position.set(0,5.6,4.6);g.add(sign);
+   add(new THREE.CylinderGeometry(.9,.9,3,12),mat('#c0392b',{r:.5}),s.x-12,1.5,s.z-8)}
+};
+STOPS.forEach(s=>{BUILD[s.id](s);s.ring=helipad(s.x,s.z);occupied.push([s.x,s.z,22]);
+  groundText(textTex([{text:s.label,font:'800 300px Geist, sans-serif',color:'#fbf7ee',y:.5,alpha:.95}]),30,7.5,s.x,s.z+13,0,.13);
+  s.beam=add(new THREE.CylinderGeometry(.8,.8,120,16,1,true),new THREE.MeshBasicMaterial({color:'#ff5a1f',transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide}),s.x,60,s.z,{cast:false});
+  s.gem=add(new THREE.OctahedronGeometry(2.2,0),new THREE.MeshStandardMaterial({color:'#ff5a1f',emissive:'#ff5a1f',emissiveIntensity:.8,flatShading:true}),s.x,30,s.z);s.visited=false});
+
+/* ---------- the city: dense mix of Newari brick houses (old core) and concrete houses ---------- */
+const nearestRoadAngle=(x,z)=>{let best=1e9,ang=0;SEGS.forEach(([a,b])=>{const d=distSeg(x,z,a,b);if(d<best){best=d;ang=Math.atan2(b.x-a.x,b.z-a.z)}});return ang};
+for(let gx=-182;gx<=182;gx+=10.5)for(let gz=-182;gz<=182;gz+=10.5){
+  const x=gx+(srand()-.5)*3,z=gz+(srand()-.5)*3,r=Math.hypot(x,z);if(r>186)continue;
+  const dens=r<110?.9:r<150?.7:.4;if(srand()>dens)continue;
+  const w=5.5+srand()*3.5,d=6+srand()*3.5,rad=Math.max(w,d)/2;
+  if(nearRoad(x,z,rad+1.2)||nearRiver(x,z,rad)||occupied.some(o=>Math.hypot(o[0]-x,o[1]-z)<o[2]+rad))continue;
+  const rot=nearestRoadAngle(x,z)+(srand()<.3?Math.PI/2:0)+(srand()-.5)*.12;
+  const oldCore=Math.hypot(x-PAG.x,z-PAG.z)<70||Math.hypot(x-MON.nyatapola.x,z-MON.nyatapola.z)<40||r<60;
+  if(oldCore&&srand()<.75)newariHouse(x,z,rot,w,d,3+((srand()*2)|0));else concreteHouse(x,z,rot,w,d,2+((srand()*4)|0),(srand()*8)|0)}
+
+/* ---------- electric poles with the famous tangle of wires along the roads ---------- */
+const poleM=mat('#55575a',{r:.7});
+SEGS.forEach(([a,b,w])=>{const dx=b.x-a.x,dz=b.z-a.z,L=Math.hypot(dx,dz),ux=dx/L,uz=dz/L,px=-uz,pz=ux;let prev=null;
+  for(let d=10;d<L-10;d+=17){const x=a.x+ux*d+px*(w/2+1.6),z=a.z+uz*d+pz*(w/2+1.6);if(occupied.some(o=>o[2]>15&&Math.hypot(o[0]-x,o[1]-z)<o[2]-4)){prev=null;continue}
+    add(new THREE.CylinderGeometry(.13,.18,8,6),poleM,x,4,z);
+    if(prev)[7.6,7.2,6.8,6.3].forEach((hh,k)=>{const sag=.5+k*.25;let q=null;for(let i=0;i<=8;i++){const t=i/8,p=[prev[0]+(x-prev[0])*t,hh-Math.sin(Math.PI*t)*sag,prev[1]+(z-prev[1])*t];if(q)wirePts.push(...q,...p);q=p}});
+    prev=[x,z]}});
+{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(wirePts,3));scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#1e1f22'})))}
+
+/* big name painted across Tundikhel */
+document.fonts.load('800 100px Geist').then(()=>document.fonts.load('italic 400 100px "Instrument Serif"')).finally(()=>{
+  groundText(textTex([{text:'MANISH',font:'800 330px Geist, sans-serif',color:'#fbf7ee',y:.33},{text:'Timsina.',font:'italic 400 360px "Instrument Serif", serif',color:'#fbf7ee',y:.75}],2048,1024),70,35,0,6,0,.16);
+  groundText(textTex([{text:'TECH MINDED · CREATIVE DRIVEN · DIGITALLY FOCUSED',font:'600 78px "Geist Mono", monospace',color:'#ff5a1f',y:.5}],2048,256),64,8,0,30,0,.16);
+});
+
+/* ---------- clouds ---------- */
+const clouds=[];const cmat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1,transparent:true,opacity:.88});
+for(let i=0;i<16;i++){const g=new THREE.Group();g.position.set(rnd(-400,400),rnd(110,170),rnd(-400,300));
+  for(let j=0;j<6;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(rnd(8,15),12,8),cmat);m.position.set(j*9-22,rnd(-3,3),rnd(-6,6));m.scale.y=.55;g.add(m)}
+  scene.add(g);clouds.push(g)}
+
+/* ---------- performance: merge all static scenery into a few draw calls ---------- */
+(function mergeStatic(){
+  scene.updateMatrixWorld(true);
+  const skip=new Set();STOPS.forEach(s=>{skip.add(s.beam);skip.add(s.gem);skip.add(s.ring)});clouds.forEach(c=>c.traverse(o=>skip.add(o)));
+  const groups=new Map(),victims=[];
+  scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||skip.has(o)||o.userData.keep)return;const m=o.material;
+    if(Array.isArray(m)||m.transparent)return;
+    const key=m.uuid+'|'+o.castShadow;
+    const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);
+    for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);
+    if(!g.attributes.uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));
+    g.clearGroups();
+    if(!groups.has(key))groups.set(key,{m,cast:o.castShadow,geos:[]});groups.get(key).geos.push(g);victims.push(o)});
+  victims.forEach(o=>o.parent.remove(o));
+  groups.forEach(({m,cast,geos})=>{const merged=new THREE.Mesh(mergeGeometries(geos),m);merged.castShadow=cast;merged.receiveShadow=true;scene.add(merged)});
+  window.__drawGroups=groups.size;
+})();
+
+/* ---------- forests on the hills + trees in the city (instanced: thousands for one draw call) ---------- */
+(function trees(){const pts=[];
+  for(let i=0;i<6000&&pts.length<4500;i++){const a=srand()*Math.PI*2,r=212+srand()*230,x=Math.cos(a)*r,z=Math.sin(a)*r,y=H(x,z);if(y>165)continue;pts.push([x,y,z,1.1+srand()*1.2])}
+  const S=MON.swayambhu;for(let i=0;i<220;i++){const a=srand()*Math.PI*2,t=srand()*.85,rr=(50-44*t)*(.92+srand()*.06);if(Math.abs(a)<.25)continue;pts.push([S.x+Math.cos(a)*rr,t*34,S.z+Math.sin(a)*rr,1+srand()*.6])}
+  for(let i=0;i<1400&&pts.length<5200;i++){const x=srand()*400-200,z=srand()*400-200,r=Math.hypot(x,z);if(r>200||nearRoad(x,z,2.5)||nearRiver(x,z,-4)||occupied.some(o=>Math.hypot(o[0]-x,o[1]-z)<o[2]+1.5))continue;pts.push([x,0,z,.8+srand()*.7])}
+  const geo=new THREE.IcosahedronGeometry(2,0);geo.translate(0,2.4,0);geo.scale(.9,1.5,.9);
+  const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.95}),pts.length);im.castShadow=true;im.receiveShadow=true;
+  const d=new THREE.Object3D(),greens=['#2a4425','#2f4a28','#33502b','#283f23','#3a5530'].map(c=>new THREE.Color(c));
+  pts.forEach(([x,y,z,s],i)=>{d.position.set(x,y-.4,z);d.rotation.y=srand()*6;d.scale.setScalar(s);d.updateMatrix();im.setMatrixAt(i,d.matrix);im.setColorAt(i,greens[i%greens.length])});
+  scene.add(im)})();
+
+/* ---------- traffic: little vehicles driving the loop road and the spokes ---------- */
+const LOOP=STOPS.map(st=>({x:st.x,z:st.z}));
+const segL=LOOP.map((p,i)=>{const n=LOOP[(i+1)%LOOP.length];return Math.hypot(n.x-p.x,n.z-p.z)});
+const TOTAL=segL.reduce((a,b)=>a+b,0);
+function loopAt(d){d=((d%TOTAL)+TOTAL)%TOTAL;for(let i=0;i<LOOP.length;i++){if(d<=segL[i]){const a=LOOP[i],b=LOOP[(i+1)%LOOP.length],k=d/segL[i];
+  return{x:a.x+(b.x-a.x)*k,z:a.z+(b.z-a.z)*k,dx:(b.x-a.x)/segL[i],dz:(b.z-a.z)/segL[i]}}d-=segL[i]}return{x:LOOP[0].x,z:LOOP[0].z,dx:1,dz:0}}
+const wheelM=new THREE.MeshStandardMaterial({color:'#1b1b1f',roughness:.7});
+const glassM=new THREE.MeshStandardMaterial({color:'#2a3a48',roughness:.2,metalness:.5});
+function wheels(g,w,l,y=.45){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sz])=>{const wh=add(new THREE.CylinderGeometry(y,y,.4,10),wheelM,sx*w/2,y,sz*l/2,{parent:g});wh.rotation.z=Math.PI/2})}
+function makeVehicle(type,color){const g=new THREE.Group();scene.add(g);const c=new THREE.MeshStandardMaterial({color,roughness:.5,flatShading:true});
+  if(type==='car'){add(new THREE.BoxGeometry(2,.9,3.8),c,0,.95,0,{parent:g});add(new THREE.BoxGeometry(1.7,.75,2),glassM,0,1.75,-.2,{parent:g});wheels(g,2,2.6)}
+  if(type==='taxi'){add(new THREE.BoxGeometry(1.9,.9,3.4),c,0,.95,0,{parent:g});add(new THREE.BoxGeometry(1.6,.75,1.8),glassM,0,1.75,-.2,{parent:g});add(new THREE.BoxGeometry(.9,.3,.5),mat('#111'),0,2.25,-.2,{parent:g});wheels(g,1.9,2.3)}
+  if(type==='bus'){add(new THREE.BoxGeometry(2.5,2.3,7.5),c,0,1.7,0,{parent:g});add(new THREE.BoxGeometry(2.56,.7,6.4),glassM,0,2.2,-.3,{parent:g});add(new THREE.BoxGeometry(2.56,.25,7.56),mat('#ffffff'),0,1.2,0,{parent:g});add(new THREE.BoxGeometry(2.3,.4,6),mat('#444'),0,3.05,0,{parent:g});wheels(g,2.5,5,.55)}
+  if(type==='truck'){add(new THREE.BoxGeometry(2.3,1.8,2),c,0,1.5,2.4,{parent:g});add(new THREE.BoxGeometry(2.4,2.2,4.4),mat('#f2c230'),0,1.7,-1,{parent:g});add(new THREE.BoxGeometry(2.42,.35,4.42),mat('#2f7d4f'),0,2.9,-1,{parent:g});wheels(g,2.3,4.4,.55)}
+  if(type==='scooter'){add(new THREE.BoxGeometry(.5,.55,1.7),c,0,.75,0,{parent:g});add(new THREE.CylinderGeometry(.28,.28,.2,8),wheelM,0,.32,.7,{parent:g}).rotation.z=Math.PI/2;add(new THREE.CylinderGeometry(.28,.28,.2,8),wheelM,0,.32,-.7,{parent:g}).rotation.z=Math.PI/2;
+    add(new THREE.CylinderGeometry(.26,.32,1,6),mat(['#2d4bff','#e04848','#3a3a3a'][(srand()*3)|0]),0,1.55,-.2,{parent:g});add(new THREE.SphereGeometry(.3,8,6),mat('#ff5a1f'),0,2.25,-.2,{parent:g})}
+  return g}
+const VEH=[];
+[['bus','#d63b2f',0,9],['car','#2d4bff',.12,13],['taxi','#ffffff',.25,12],['truck','#c0392b',.4,8],['car','#2f9e6b',.55,14],['scooter','#ff5a1f',.68,16],['car','#e8b931',.8,12],['taxi','#ffffff',.9,11]]
+  .forEach(([type,col,at,sp],i)=>VEH.push({g:makeVehicle(type,col),d:at*TOTAL,sp:i%2?-sp:sp,ang:0,kind:'loop'}));
+STOPS.forEach((st,i)=>{if(i%2)return;VEH.push({g:makeVehicle(i===2?'car':'scooter',['#9b59b6','#16a085','#e67e22'][i/2|0]),k:srand(),dir:1,sp:10+srand()*5,ang:0,kind:'spoke',to:st})});
+function updateVehicles(dt){VEH.forEach(v=>{let x,z,dx,dz;
+  if(v.kind==='loop'){v.d+=v.sp*dt;const p=loopAt(v.d);const sgn=Math.sign(v.sp);dx=p.dx*sgn;dz=p.dz*sgn;x=p.x+(-dz)*1.6;z=p.z+dx*1.6}
+  else{const L=Math.hypot(v.to.x,v.to.z);v.k+=v.dir*v.sp*dt/L;if(v.k>.88){v.k=.88;v.dir=-1}if(v.k<.12){v.k=.12;v.dir=1}
+    dx=v.to.x/L*v.dir;dz=v.to.z/L*v.dir;x=v.to.x*v.k+(-dz)*1.6;z=v.to.z*v.k+dx*1.6}
+  v.g.position.set(x,.05,z);const target=Math.atan2(dx,dz);let diff=((target-v.ang+Math.PI*3)%(Math.PI*2))-Math.PI;v.ang+=diff*Math.min(1,dt*6);v.g.rotation.y=v.ang})}
+
+/* ---------- people: little villagers walking around homes, stops and the square ---------- */
+const NP=56,dummy=new THREE.Object3D();
+const pBody=new THREE.InstancedMesh(new THREE.CylinderGeometry(.3,.42,1.3,6),new THREE.MeshStandardMaterial({roughness:.85,flatShading:true}),NP);
+const pHead=new THREE.InstancedMesh(new THREE.SphereGeometry(.3,8,6),new THREE.MeshStandardMaterial({roughness:.8}),NP);
+pBody.castShadow=pHead.castShadow=true;scene.add(pBody,pHead);
+const clothes=['#c0392b','#2d4bff','#f1c40f','#27ae60','#8e44ad','#e67e22','#ecf0f1','#34495e','#d35400','#16a085'].map(c=>new THREE.Color(c));
+const skins=['#c69472','#b07d5b','#d9a882','#9c6b4b'].map(c=>new THREE.Color(c));
+const anchors=[...occupied.map(o=>({x:o[0],z:o[1],r:9})),...STOPS.map(st=>({x:st.x,z:st.z+11,r:8})),{x:PAG.x,z:PAG.z,r:16},{x:PAG.x,z:PAG.z,r:16}];
+const PPL=[];for(let i=0;i<NP;i++){const a=anchors[(srand()*anchors.length)|0];const x=a.x+(srand()-.5)*a.r,z=a.z+(srand()-.5)*a.r;
+  PPL.push({a,x,z,tx:x,tz:z,sp:1.1+srand()*.9,wait:srand()*3,ph:srand()*6,ang:0});pBody.setColorAt(i,clothes[i%clothes.length]);pHead.setColorAt(i,skins[i%skins.length])}
+function updatePeople(dt,t){PPL.forEach((p,i)=>{
+  if(p.wait>0)p.wait-=dt;else{const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz);
+    if(d<.3){p.tx=p.a.x+(Math.random()-.5)*p.a.r*2;p.tz=p.a.z+(Math.random()-.5)*p.a.r*2;if(Math.random()<.35)p.wait=1+Math.random()*3}
+    else{p.x+=dx/d*p.sp*dt;p.z+=dz/d*p.sp*dt;p.ang=Math.atan2(dx,dz)}}
+  const walking=p.wait<=0,bob=walking?Math.abs(Math.sin(t*9+p.ph))*.18:0,sway=walking?Math.sin(t*9+p.ph)*.08:0;
+  dummy.position.set(p.x,.65+bob,p.z);dummy.rotation.set(0,p.ang,sway);dummy.updateMatrix();pBody.setMatrixAt(i,dummy.matrix);
+  dummy.position.y=1.62+bob;dummy.updateMatrix();pHead.setMatrixAt(i,dummy.matrix)});
+  pBody.instanceMatrix.needsUpdate=pHead.instanceMatrix.needsUpdate=true}
+
+/* ---------- helicopter ---------- */
+const heli=new THREE.Group();scene.add(heli);
+const body=new THREE.Group();heli.add(body);
+const orange=new THREE.MeshStandardMaterial({color:'#ff5a1f',roughness:.45,metalness:.1,flatShading:true});
+const dark=new THREE.MeshStandardMaterial({color:'#1b1b1f',roughness:.4,metalness:.4});
+const glass=new THREE.MeshStandardMaterial({color:'#1d2a35',roughness:.1,metalness:.6});
+const cab=add(new THREE.SphereGeometry(2,14,10),orange,0,0,0,{parent:body});cab.scale.set(1,.9,1.45);
+const win=add(new THREE.SphereGeometry(1.75,14,10,0,Math.PI*2,0,Math.PI/2.1),glass,0,.15,-.9,{parent:body});win.scale.set(1.02,.95,1.2);win.rotation.x=-.35;
+const boom=add(new THREE.CylinderGeometry(.28,.5,6,8),orange,0,.4,4.6,{parent:body});boom.rotation.x=Math.PI/2;
+add(new THREE.BoxGeometry(.2,2,1.2),orange,0,1.2,7.4,{parent:body});
+const tailRotor=new THREE.Group();tailRotor.position.set(.25,1.1,7.4);body.add(tailRotor);
+add(new THREE.BoxGeometry(.08,2.6,.25),dark,0,0,0,{parent:tailRotor});
+add(new THREE.CylinderGeometry(.25,.3,.7,8),dark,0,2.05,0,{parent:body});
+const rotor=new THREE.Group();rotor.position.set(0,2.45,0);body.add(rotor);
+for(let i=0;i<3;i++){const b=add(new THREE.BoxGeometry(12,.08,.55),dark,0,0,0,{parent:rotor});b.rotation.y=i*Math.PI*2/3}
+[-1.3,1.3].forEach(x=>{const sk=add(new THREE.CylinderGeometry(.12,.12,5.4,6),dark,x,-2.1,-.2,{parent:body});sk.rotation.x=Math.PI/2;
+  add(new THREE.BoxGeometry(.12,.9,.12),dark,x*.85,-1.65,-1.2,{parent:body});add(new THREE.BoxGeometry(.12,.9,.12),dark,x*.85,-1.65,1,{parent:body})});
+heli.position.set(0,14,46);let heading=0;   // facing -z, toward the name
+
+/* ---------- input ---------- */
+const K={};addEventListener('keydown',e=>{if(mode!=='fly')return;K[e.code]=true;if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
+  if(e.code==='Enter'&&near&&!panelOpen)openPanel(near);if(e.code==='Escape'&&panelOpen)closePanel()});
+addEventListener('keyup',e=>K[e.code]=false);
+addEventListener('blur',()=>{for(const k in K)K[k]=false});
+const joy={x:0,y:0};let upHeld=false,dnHeld=false;
+const jz=$('#joy'),knob=$('#knob');
+jz.addEventListener('pointerdown',e=>{jz.setPointerCapture(e.pointerId);moveJoy(e)});
+jz.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')moveJoy(e)});
+['pointerup','pointercancel'].forEach(t=>jz.addEventListener(t,()=>{joy.x=joy.y=0;knob.style.transform=''}));
+function moveJoy(e){const r=jz.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/(r.width/2),y=(e.clientY-r.top-r.height/2)/(r.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}
+  joy.x=x;joy.y=y;knob.style.transform=`translate(${x*38}px,${y*38}px)`}
+const hold=(el,set)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();set(true);el.classList.add('on')});['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>{set(false);el.classList.remove('on')}))};
+hold($('#upB'),v=>upHeld=v);hold($('#dnB'),v=>dnHeld=v);
+
+/* ---------- panels ---------- */
+let near=null,panelOpen=false;
+function openPanel(s){panelOpen=true;$('#pt').textContent=s.title;$('#pb').innerHTML=HTML[s.id];$('#pb').scrollTop=0;
+  if(!s.visited){s.visited=true;s.gem.material=s.gem.material.clone();s.gem.material.color.set('#ffffff');s.gem.material.emissive.set('#ffffff');s.gem.material.emissiveIntensity=.25;s.beam.material.opacity=.06}
+  const v=STOPS.filter(x=>x.visited).length;$('#vcount').textContent=v;$$('#vdots i').forEach((d,i)=>d.classList.toggle('v',STOPS[i].visited));
+  const next=STOPS.find(x=>!x.visited);$('#pnext').textContent=next?`Next: fly to ${next.label.toLowerCase()} (${next.name.toLowerCase()})`:'You explored everything. Thanks for flying!';
+  $('#pw').classList.add('on');$('#prompt').classList.remove('on')}
+function closePanel(){panelOpen=false;$('#pw').classList.remove('on');if(STOPS.every(s=>s.visited))toast('All 5 stops explored ✓ Say hi at manishtimsina23@gmail.com',5000)}
+$('#pclose').onclick=closePanel;$('#pw').onclick=e=>{if(e.target.id==='pw')closePanel()};
+$('#promptBtn').onclick=()=>near&&openPanel(near);
+let tt;function toast(t,ms=2500){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms)}
+
+/* ---------- minimap ---------- */
+const mini=$('#mini').getContext('2d');
+function drawMini(){const W=340,S=W/2,sc=S/150;mini.clearRect(0,0,W,W);
+  mini.save();mini.translate(S,S);mini.rotate(heading);mini.translate(-heli.position.x*sc,-heli.position.z*sc);
+  mini.strokeStyle='rgba(255,255,255,.22)';mini.lineWidth=6;mini.beginPath();STOPS.forEach((s,i)=>{const n=STOPS[(i+1)%5];mini.moveTo(s.x*sc,s.z*sc);mini.lineTo(n.x*sc,n.z*sc);mini.moveTo(0,0);mini.lineTo(s.x*sc,s.z*sc)});mini.stroke();
+  STOPS.forEach(s=>{mini.fillStyle=s.visited?'#ffffff':'#ff5a1f';mini.beginPath();mini.arc(s.x*sc,s.z*sc,9,0,7);mini.fill();
+    mini.save();mini.translate(s.x*sc,s.z*sc);mini.rotate(-heading);mini.fillStyle='#fff';mini.font='600 17px Geist';mini.textAlign='center';mini.fillText(s.label,0,-14);mini.restore()});
+  mini.restore();
+  mini.fillStyle='#fff';mini.beginPath();mini.moveTo(S,S-12);mini.lineTo(S+8,S+9);mini.lineTo(S,S+4);mini.lineTo(S-8,S+9);mini.closePath();mini.fill()}
+
+/* ---------- loop ---------- */
+let worldReady=false;
+const vel=new THREE.Vector3();let fwd=0,turn=0,climb=0;
+const camPos=new THREE.Vector3(0,30,90),look=new THREE.Vector3();
+const clock=new THREE.Clock();let idleT=0;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?68:55;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+function tick(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const flying=mode==='fly'&&!panelOpen;
+  // inputs
+  const f=flying?((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)-joy.y):0;
+  const r=flying?((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x):0;
+  const u=flying?((K.Space||upHeld?1:0)-(K.ShiftLeft||K.ShiftRight||dnHeld?1:0)):0;
+  fwd+=(Math.max(-1,Math.min(1,f))*42-fwd)*Math.min(1,dt*1.8);
+  turn+=(Math.max(-1,Math.min(1,r))*1.7-turn)*Math.min(1,dt*4);
+  climb+=(u*16-climb)*Math.min(1,dt*3);
+  heading+=turn*dt;
+  heli.position.x+=-Math.sin(heading)*fwd*dt;heli.position.z+=-Math.cos(heading)*fwd*dt;
+  heli.position.y=Math.max(3.2,Math.min(70,heli.position.y+climb*dt));
+  const R=Math.hypot(heli.position.x,heli.position.z);if(R>250){heli.position.x*=250/R;heli.position.z*=250/R}
+  // attract mode on entry screen: slow orbit
+  if(mode!=='fly'){idleT+=dt;heading+=dt*.12;heli.position.set(Math.sin(idleT*.12)*40,16+Math.sin(t)*1,Math.cos(idleT*.12)*40+10)}
+  heli.rotation.y=heading;
+  body.rotation.x=THREE.MathUtils.lerp(body.rotation.x,-fwd/42*.28,dt*4);
+  body.rotation.z=THREE.MathUtils.lerp(body.rotation.z,turn/1.7*.3*(fwd>=0?1:-1),dt*4);
+  body.position.y=Math.sin(t*2.2)*.15;
+  rotor.rotation.y+=dt*28;tailRotor.rotation.x+=dt*40;
+  // camera follow (behind & above)
+  const back=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading));
+  const target=heli.position.clone().addScaledVector(back,mode==='fly'?24:34).add(new THREE.Vector3(0,mode==='fly'?11:16,0));
+  target.y=Math.max(target.y,4);camPos.lerp(target,Math.min(1,dt*2.6));camera.position.copy(camPos);
+  look.lerp(heli.position.clone().addScaledVector(back,-10),Math.min(1,dt*4));camera.lookAt(look);
+  // stops
+  near=null;STOPS.forEach(s=>{s.gem.rotation.y+=dt*1.4;s.gem.position.y=24+Math.sin(t*1.6+s.x)*1.2;s.ring.material.color.set(s.visited?'#ffffff':'#ff5a1f');
+    const d=Math.hypot(heli.position.x-s.x,heli.position.z-s.z);if(d<16)near=s});
+  if(mode==='fly'&&!panelOpen){$('#prompt').classList.toggle('on',!!near);if(near)$('#promptTxt').textContent=`Land at ${near.label.charAt(0)+near.label.slice(1).toLowerCase()} · ${near.name}`}
+  clouds.forEach((c,i)=>{c.position.x+=dt*(1.5+i%3);if(c.position.x>260)c.position.x=-260});
+  // sun shadow follows the helicopter
+  sun.position.copy(heli.position).add(SUN_OFF);sun.target.position.copy(heli.position);sun.target.updateMatrixWorld();
+  if(mode==='fly'){$('#alt').textContent=`ALT ${Math.round(heli.position.y)} m · ${Math.round(Math.abs(fwd)*2.4)} km/h`;drawMini()}
+  updateVehicles(dt);updatePeople(dt,t);
+  renderer.render(scene,camera);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+worldReady=true;$('#loadnote').textContent='world ready ✓';setTimeout(()=>$('#loadnote').style.opacity=0,1200);
+if(qs.get('go')==='fly')startFly();else if(qs.get('go')==='quick')openQuick();
+window.__fly={heli,STOPS,openPanel,get mode(){return mode}};
+</script>
+<noscript><p style="padding:40px;color:#111">This prototype needs JavaScript. Use the quick look instead.</p></noscript>
+</body>
+</html>
